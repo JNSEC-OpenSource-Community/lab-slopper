@@ -1,0 +1,40 @@
+name: Windows
+'on': [push, pull_request, workflow_dispatch]
+env:
+  PYTHONUTF8: "1"
+permissions:
+  contents: read
+jobs:
+  loader:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+  writer:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install LibreOffice
+        run: choco install libreoffice-fresh --yes --no-progress
+      - name: Install Typst
+        run: |
+          $url = 'https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-pc-windows-msvc.zip'
+          Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP/typst.zip"
+          Expand-Archive "$env:RUNNER_TEMP/typst.zip" -DestinationPath "$env:RUNNER_TEMP/typst"
+          (Get-ChildItem "$env:RUNNER_TEMP/typst" -Recurse -Filter typst.exe).DirectoryName >> $env:GITHUB_PATH
+      - run: python -m pip install pymupdf
+      - run: python scripts/lab.py new OS --no-profile --experiment 调度 --out '报告 测试'
+      - run: python '报告 测试/scripts/build.py' all
+      - run: python '报告 测试/scripts/build.py' check-example

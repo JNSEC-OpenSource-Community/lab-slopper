@@ -1,0 +1,17 @@
+# Local profile and generated reports
+INFO.md
+/reports/
+__pycache__/
+*.py[cod]
+.~lock.*
+~$*
+.DS_Store
+/templates/*/report.doc
+/templates/*/report.docx
+/templates/*/report.pdf
+/templates/*/example.doc
+/templates/*/example.docx
+/templates/*/example.pdf
+/templates/*/*preview.pdf
+
+/dist/

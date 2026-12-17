@@ -1,0 +1,9 @@
+* text=auto
+*.py text eol=lf
+*.typ text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
+*.doc binary
+*.docx binary
+*.pdf binary
+*.png binary
