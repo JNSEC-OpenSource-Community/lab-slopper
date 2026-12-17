@@ -123,7 +123,7 @@
       #set block(above: 2pt, below: 2pt)
       #show raw: set text(font: "Consolas", size: 9pt)
       #show raw: set par(leading: 2.5pt)
-      #set table(fill: (_, y) => if y == 0 { rgb("e5eff3") })
+      #set table(fill: (_, y) => if y == 0 { rgb("eeeeee") })
       #body
     ]
   })

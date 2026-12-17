@@ -137,7 +137,7 @@ def add_table(doc, cursor, item):
         cell = table.getCellByPosition(i % cols, i // cols)
         cell.String = value
         if i < cols:
-            cell.BackColor = 0xE5EFF3
+            cell.BackColor = 0xEEEEEE
         c = cell.createTextCursor()
         c.gotoEnd(True)
         c.ParaAdjust = CENTER

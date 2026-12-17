@@ -134,7 +134,7 @@ def records(cell,rows):
             pr = node(tc,'tcPr')
             node(pr,'tcW',w=w,type='dxa')
             if not i:
-                node(pr,'shd',fill='E9EEF2')
+                node(pr,'shd',fill='EEEEEE')
             node(pr,'vAlign',val='center')
             paragraph(tc,s,center=True,line=15)
 

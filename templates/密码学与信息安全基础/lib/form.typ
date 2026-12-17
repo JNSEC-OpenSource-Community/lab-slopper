@@ -51,7 +51,7 @@
   #set block(above: 4pt, below: 4pt)
   #show raw: set text(font: ("Consolas", "DejaVu Sans Mono"), size: 9pt)
   #show raw.where(block: true): set par(leading: 3pt)
-  #set table(inset: 4pt, stroke: 0.5pt, fill: (_, y) => if y == 0 { rgb("e5eff3") })
+  #set table(inset: 4pt, stroke: 0.5pt, fill: (_, y) => if y == 0 { rgb("eeeeee") })
   #for (title, section) in section-titles.zip(sections) {
     block(above: 9pt, below: 5pt, sticky: true, text(size: 15pt, title))
     if section == [] { v(14pt) } else { section }

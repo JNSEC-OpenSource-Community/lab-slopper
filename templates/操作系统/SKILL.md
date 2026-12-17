@@ -8,8 +8,8 @@ description: 使用江南大学人工智能与计算机学院的操作系统实�
 将本目录的 `report.typ`、`Makefile` 及完整的 `scripts/` 目录复制到报告项目，在副本中修改「可编辑内容」区域。模板使用 Typst 0.15.1 校验。编译前用 `typst fonts` 确认 `SimSun`（宋体）、`Microsoft YaHei`（微软雅黑）和 `Times New Roman` 可用。
 
 - `student_name` 与 `student_id` 同时用于封面和表头。`class_name`、`course_name`、`experiment_name` 和 `experiment_date` 只用于表头。把学号和日期当作文字填，例如 `#let experiment_date = [2026.12.17]`。封面日期分别填 `report_year`、`report_month` 和 `report_day`，单位已印好。
-- `experiment_purpose`、`experiment_content`、`flowchart`、`analysis`、`run_status`、`reflection` 依次对应实验目的、实验内容与要求、流程图与模块调用、实验分析、运行情况和实验体会。可根据给定题目与代码撰写目的、要求、流程和原理分析。缺失的个人信息、实际结果、个人体会保持空白。
-- 贴图时把用户提供的文件拷到项目的 `assets/` 目录，例如 `#image("assets/运行结果.png", height: 28pt)`。代码使用带语言名的 Typst 围栏代码块。所有正文、代码、图和数据表都放入六个栏目中，不另设附页。
+- `experiment_purpose`、`experiment_content`、`flowchart`、`analysis`、`run_status`、`reflection` 依次对应实验目的、实验内容与要求、流程图与模块调用、实验分析、运行情况和实验体会。可根据给定题目与代码撰写目的、要求、流程和原理分析。缺失的个人信息与实测结果留空。正式报告须填写实验体会，有用户心得时优先采用，否则根据本次题目、实现和已有结果撰写，可结合具体策略或边界条件分析。调试经历与实测结论须有材料支持。
+- 贴图时把用户提供的文件拷到项目的 `assets/` 目录，例如 `#image("assets/运行结果.png", height: 28pt)`。新制作的图片和表格默认用黑白或灰度，用户或任务书明确要求彩色时按要求制作。原图和实际运行截图保留原色。代码使用带语言名的 Typst 围栏代码块。所有正文、代码、图和数据表都放入六个栏目中，不另设附页。
 - 六栏共享正文格的可用高度。表头字段过长时把全称写在正文中。超高时先调整图片和段距，保留代码和数据，复查文字可读性与教师评价区。
 
 ## 查看全字段示例

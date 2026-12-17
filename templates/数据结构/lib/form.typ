@@ -65,7 +65,7 @@
           ]
         } else if d.kind == "table" {
           table(columns:(1fr,)*d.rows.first().len(),stroke:0.5pt,align:center,
-            fill:(_,y)=>if y == 0 {rgb("e9eef2")}, inset:4pt,
+            fill:(_,y)=>if y == 0 {rgb("eeeeee")}, inset:4pt,
             table.header(..d.rows.first()),..d.rows.slice(1).flatten())
         }
       }
