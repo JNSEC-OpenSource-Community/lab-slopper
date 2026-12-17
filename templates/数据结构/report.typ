@@ -13,7 +13,9 @@
 #let instrument_id = []
 
 #let purpose = []
+// 逐字复制任务书的“实验内容”正文，保留题号和段落，不另绘图。
 #let tasks = []
+// 收录实际代码。需要补写时，沿用所给参考代码的风格。
 #let program = []
 #let results = []
 #let reflection = []

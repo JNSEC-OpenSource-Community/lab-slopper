@@ -81,9 +81,9 @@ def main():
             preview(doc,ROOT/('example-word-preview.pdf' if sample else 'word-preview.pdf'))
     if args.target=='check-example':
         kinds = [v['kind'] for group in sections for v in group]
-        if not (all(header) and all(sections) and kinds.count('image')>=2 and 'table' in kinds and 'code' in kinds):
+        if not (all(header) and all(sections) and 'table' in kinds and 'code' in kinds):
             raise ValueError('示例字段或素材缺失')
-        print('示例字段、图注、数据格、代码和教师区校验通过')
+        print('示例字段、数据格、代码和教师区校验通过')
 
 
 if __name__=='__main__':

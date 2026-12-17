@@ -1,5 +1,7 @@
 # lab-slopper
 
+![只输一行，实验报告就生成了！学生输完「$lab-slopper 写数据结构实验报告」，看到屏幕上的成品后震惊瘫坐](assets/readme-banner.webp)
+
 把课程样表、实验要求和运行记录交给 Agent，生成与样表同格式的实验报告。一个 [Skill 入口](SKILL.md) 管理多门课程。当前内置[操作系统](templates/操作系统/SKILL.md)和[数据结构](templates/数据结构/SKILL.md)，其他课程可在首次使用时根据 DOCX、DOC 或 PDF 空表生成模板。
 
 ## TL;DR
@@ -15,6 +17,13 @@
 **生成报告**：
 ```
 使用 lab-slopper Skill 帮我完成这个实验报告 @lab.pdf
+```
+
+**使用数据结构任务书和参考代码写报告**
+
+```text
+$lab-slopper 写数据结构实验报告，实验名称为「顺序表的基本操作」。任务书见 @task.pdf，参考代码见 @reference.cpp。
+请把任务书中“实验内容”一节的正文原样复制到报告的同名栏目，不另画流程图或示意图。补写程序时沿用参考代码的风格。
 ```
 
 **生成报告模板**：
