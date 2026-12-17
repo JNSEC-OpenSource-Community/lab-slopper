@@ -19,7 +19,8 @@ class LoaderTest(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
-        self.base = Path(tmp.name)
+        # Windows TEMP can use a short path (RUNNER~1) while the CLI resolves it.
+        self.base = Path(tmp.name).resolve()
         self.work = self.base / 'work'
         self.work.mkdir()
         self.root = self.base / 'loader'
@@ -43,12 +44,12 @@ class LoaderTest(unittest.TestCase):
         return result.stdout + result.stderr
 
     def test_lookup_and_fallback(self):
-        self.assertIn(str(self.course), self.invoke('find', 'ｏｓ'))
+        self.assertEqual(self.course, Path(self.invoke('find', 'ｏｓ').strip()).resolve())
         local = self.work / 'templates/操作系统'
         shutil.copytree(self.course, local)
-        self.assertIn(str(local), self.invoke('find', 'OS'))
+        self.assertEqual(local, Path(self.invoke('find', 'OS').strip()).resolve())
         (self.course / 'template.json').write_text('invalid fallback')
-        self.assertIn(str(local), self.invoke('find', 'OS'))
+        self.assertEqual(local, Path(self.invoke('find', 'OS').strip()).resolve())
         (self.course / 'template.json').unlink()
         missing = self.invoke('find', '电路', expected=3)
         self.assertIn(str(self.root / 'lab-template-slopper/SKILL.md'), missing)
